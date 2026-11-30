@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:SocioMobileApp.ViewModels"
+             x:Class="SocioMobileApp.Views.DetallePage"
+             x:DataType="vm:DetalleViewModel"
+             Title="Detalle">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Mis Reservas" Command="{Binding IrAMisReservasCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <RefreshView Command="{Binding RefrescarCommand}" IsRefreshing="{Binding RefrescarCommand.IsRunning, Mode=OneWay}" RefreshColor="#003580">
+        <ScrollView>
+            <VerticalStackLayout Padding="16" Spacing="10">
+
+                <Border Style="{StaticResource Tarjeta}" Margin="0">
+                    <Grid ColumnDefinitions="88,*" ColumnSpacing="14">
+                        <Image Source="{Binding Servicio.ImagenMostrar}" WidthRequest="88" HeightRequest="88" Aspect="AspectFill" VerticalOptions="Start" />
+                        <VerticalStackLayout Grid.Column="1" Spacing="3">
+                            <Label Text="{Binding Servicio.Titulo}" Style="{StaticResource Titulo}" FontSize="20" />
+                            <Label Text="{Binding Servicio.Ubicacion}" Style="{StaticResource Secundario}" />
+                            <Label Text="{Binding Servicio.Caracteristicas}" Style="{StaticResource Secundario}" />
+                            <Label Text="{Binding Servicio.PrecioTexto}" FontAttributes="Bold" />
+                            <Border Padding="8,3" StrokeThickness="0" StrokeShape="RoundRectangle 12" HorizontalOptions="Start"
+                                    BackgroundColor="{Binding Servicio.EstadoColor}">
+                                <Label Text="{Binding Servicio.EstadoTexto}" TextColor="White" FontSize="12" />
+                            </Border>
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <Label Text="Retiro" Style="{StaticResource Titulo}" />
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <DatePicker Date="{Binding FechaRetiro, Mode=TwoWay}" MinimumDate="{Binding Hoy}" Format="dd/MM/yyyy" />
+                    <TimePicker Grid.Column="1" Time="{Binding HoraRetiro, Mode=TwoWay}" Format="HH:mm" />
+                </Grid>
+
+                <Label Text="Devolución" Style="{StaticResource Titulo}" />
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <DatePicker Date="{Binding FechaDevolucion, Mode=TwoWay}" MinimumDate="{Binding Hoy}" Format="dd/MM/yyyy" />
+                    <TimePicker Grid.Column="1" Time="{Binding HoraDevolucion, Mode=TwoWay}" Format="HH:mm" />
+                </Grid>
+
+                <Label Text="{Binding Desglose}" FontAttributes="Bold" />
+                <Label Text="{Binding DisponibilidadTexto}" TextColor="{Binding DisponibilidadColor}" />
+
+                <Label Text="Datos del conductor" Style="{StaticResource Titulo}" Margin="0,8,0,0" />
+                <Label Text="{Binding SesionTexto}" Style="{StaticResource Secundario}" />
+                <Entry Placeholder="Nombre completo" Text="{Binding Nombre}" />
+                <Entry Placeholder="Teléfono" Keyboard="Telephone" Text="{Binding Telefono}" />
+                <Entry Placeholder="Cédula o identificación (opcional)" Text="{Binding Identificacion}" />
+
+                <Label Text="Pago simulado (no se cobra nada real)" Style="{StaticResource Titulo}" Margin="0,8,0,0" />
+                <Entry Placeholder="Número de tarjeta" Keyboard="Numeric" Text="{Binding TarjetaNumero}" />
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <Entry Placeholder="Vencimiento MM/AA" Text="{Binding TarjetaVencimiento}" />
+                    <Entry Grid.Column="1" Placeholder="CVV" Keyboard="Numeric" IsPassword="True" MaxLength="4" Text="{Binding TarjetaCvv}" />
+                </Grid>
+
+                <Label Text="{Binding Error}" Style="{StaticResource ErrorTexto}" />
+                <ActivityIndicator IsRunning="{Binding ReservarCommand.IsRunning}" IsVisible="{Binding ReservarCommand.IsRunning}" Color="#003580" />
+                <Button Text="Reservar" Command="{Binding ReservarCommand}" IsEnabled="{Binding PuedeReservar}" Margin="0,4,0,24" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </RefreshView>
+</ContentPage>

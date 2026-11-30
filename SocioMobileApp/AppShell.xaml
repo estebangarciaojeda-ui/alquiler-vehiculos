@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:SocioMobileApp.Views"
+       x:Class="SocioMobileApp.AppShell"
+       FlyoutBehavior="Disabled"
+       Shell.BackgroundColor="#003580"
+       Shell.ForegroundColor="White"
+       Shell.TitleColor="White"
+       Title="AutoSpot">
+
+    <!-- Navegación mínima sin TabBar: Catálogo → Detalle → Voucher, con "Mis Reservas" en la barra -->
+    <ShellContent Route="catalogo" Title="Catálogo" ContentTemplate="{DataTemplate views:CatalogoPage}" />
+
+</Shell>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:SocioMobileApp.ViewModels"
+             xmlns:m="clr-namespace:SocioMobileApp.Models"
+             x:Class="SocioMobileApp.Views.MisReservasPage"
+             x:DataType="vm:MisReservasViewModel"
+             Title="Mis Reservas">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Cerrar sesión" Command="{Binding CerrarSesionCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,*">
+        <Label Text="{Binding CuentaTexto}" Style="{StaticResource Secundario}" Margin="16,10,16,0" />
+        <RefreshView Grid.Row="1" IsRefreshing="{Binding IsRefreshing, Mode=TwoWay}" Command="{Binding RefreshCommand}" RefreshColor="#003580">
+            <CollectionView ItemsSource="{Binding Reservas}" SelectionMode="None">
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout Padding="32" Spacing="12" HorizontalOptions="Center" VerticalOptions="Center">
+                        <Label Text="{Binding MensajeVacio}" HorizontalTextAlignment="Center" />
+                        <Button Text="Reintentar" Command="{Binding RefreshCommand}" />
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="m:ReservaModel">
+                        <Border Style="{StaticResource Tarjeta}">
+                            <VerticalStackLayout Spacing="4">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Label Text="{Binding Codigo}" FontAttributes="Bold" />
+                                    <Border Grid.Column="1" Padding="8,2" StrokeThickness="0" StrokeShape="RoundRectangle 10" BackgroundColor="{Binding EstadoColor}">
+                                        <Label Text="{Binding EstadoTexto}" TextColor="White" FontSize="12" />
+                                    </Border>
+                                </Grid>
+                                <Label Text="{Binding Vehiculo}" Style="{StaticResource Titulo}" />
+                                <Label Text="{Binding Periodo}" Style="{StaticResource Secundario}" />
+                                <Label Text="{Binding Recogida}" Style="{StaticResource Secundario}" />
+                                <Label Text="{Binding TotalTexto}" FontAttributes="Bold" />
+                                <Label Text="{Binding AvisoCancelacion}" Style="{StaticResource Secundario}" />
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                                    <Button Text="Ver voucher"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MisReservasViewModel}}, Path=VerVoucherCommand, x:DataType=vm:MisReservasViewModel}"
+                                            CommandParameter="{Binding .}" />
+                                    <Button Grid.Column="1" Text="Cancelar reserva" BackgroundColor="#C62828" IsVisible="{Binding PuedeCancelar}"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MisReservasViewModel}}, Path=CancelarCommand, x:DataType=vm:MisReservasViewModel}"
+                                            CommandParameter="{Binding .}" />
+                                </Grid>
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</ContentPage>

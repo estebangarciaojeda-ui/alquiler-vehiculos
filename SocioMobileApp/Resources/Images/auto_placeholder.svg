@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+  <!-- Marcador de posición: la API de AutoSpot no expone fotos de los autos -->
+  <rect width="64" height="64" rx="10" fill="#E8EEF7" />
+  <path d="M14 36 l4 -10 q1.5 -3 4.5 -3 h19 q3 0 4.5 3 l4 10 h1 q3 0 3 3 v6 q0 2 -2 2 h-3 a5 5 0 0 1 -10 0 h-14 a5 5 0 0 1 -10 0 h-3 q-2 0 -2 -2 v-6 q0 -3 3 -3 z M19 36 h26 l-3 -8 q-0.7 -1.6 -2.4 -1.6 h-15.2 q-1.7 0 -2.4 1.6 z" fill="#8FA3BF" fill-rule="evenodd" />
+</svg>

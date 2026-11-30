@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:SocioMobileApp.ViewModels"
+             x:Class="SocioMobileApp.Views.LoginPage"
+             x:DataType="vm:LoginViewModel"
+             Title="Iniciar sesión">
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="12">
+            <Label Text="AutoSpot" Style="{StaticResource Titulo}" FontSize="26" HorizontalTextAlignment="Center" />
+            <Label Text="Inicia sesión con tu cuenta de AutoSpot para reservar y ver tus reservas." Style="{StaticResource Secundario}" HorizontalTextAlignment="Center" />
+            <Entry Placeholder="Nombre" Text="{Binding Nombre}" IsVisible="{Binding EsRegistro}" />
+            <Entry Placeholder="Correo electrónico" Keyboard="Email" Text="{Binding Email}" />
+            <Entry Placeholder="Contraseña (mínimo 8 caracteres para registrarte)" IsPassword="True" Text="{Binding Contrasena}" />
+            <Label Text="{Binding Error}" Style="{StaticResource ErrorTexto}" />
+            <ActivityIndicator IsRunning="{Binding EnviarCommand.IsRunning}" IsVisible="{Binding EnviarCommand.IsRunning}" Color="#003580" />
+            <Button Text="{Binding TextoBoton}" Command="{Binding EnviarCommand}" />
+            <Button Text="{Binding TextoCambio}" Command="{Binding CambiarModoCommand}" BackgroundColor="Transparent" TextColor="#003580" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

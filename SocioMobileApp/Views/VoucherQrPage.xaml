@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:SocioMobileApp.ViewModels"
+             x:Class="SocioMobileApp.Views.VoucherQrPage"
+             x:DataType="vm:VoucherViewModel"
+             Title="Voucher">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Mis Reservas" Command="{Binding IrAMisReservasCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="10">
+            <Label Text="¡Reserva confirmada!" Style="{StaticResource Titulo}" FontSize="22" HorizontalTextAlignment="Center" />
+            <Label Text="Muestra este código en el mostrador para el check-in." Style="{StaticResource Secundario}" HorizontalTextAlignment="Center" />
+            <Border Style="{StaticResource Tarjeta}" Margin="0" HorizontalOptions="Center">
+                <Image Source="{Binding Qr}" WidthRequest="240" HeightRequest="240" />
+            </Border>
+            <Label Text="{Binding Reserva.Codigo}" FontSize="24" FontAttributes="Bold" HorizontalTextAlignment="Center" TextColor="#003580" />
+            <Border Style="{StaticResource Tarjeta}" Margin="0">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="{Binding Reserva.Vehiculo}" Style="{StaticResource Titulo}" />
+                    <Label Text="{Binding Reserva.Periodo}" Style="{StaticResource Secundario}" />
+                    <Label Text="{Binding Reserva.Recogida}" Style="{StaticResource Secundario}" />
+                    <Label Text="{Binding Reserva.TotalTexto}" FontAttributes="Bold" />
+                    <Label Text="{Binding Reserva.EstadoTexto}" TextColor="{Binding Reserva.EstadoColor}" />
+                </VerticalStackLayout>
+            </Border>
+            <Button Text="Volver al catálogo" Command="{Binding VolverAlCatalogoCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
