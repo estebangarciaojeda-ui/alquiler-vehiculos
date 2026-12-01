@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { adminApi } from '../api.js';
 import FotoVehiculo from '../components/FotoVehiculo.jsx';
 import Nav from '../components/Nav.jsx';
@@ -44,20 +44,35 @@ export default function Mostrador() {
   const [error, setError] = useState('');
   const [aviso, setAviso] = useState(null);
 
-  async function buscar(texto = q) {
+  const enVuelo = useRef(false);
+  const aplicada = useRef(null); // búsqueda ya enviada; null = aún no se ha buscado
+
+  async function buscar(texto = q, silencioso = false) {
+    if (silencioso && enVuelo.current) return;
+    enVuelo.current = true;
     const termino = texto.trim();
-    setCargando(true);
+    if (!silencioso) setCargando(true);
     try {
       const { data } = await adminApi.get('/reservas/buscar', { params: { q: termino, limit: 50 } });
       setResultados(data);
       setConsulta(termino);
+      aplicada.current = termino;
       setError('');
     } catch (e) {
-      setError(e.response?.data?.message ?? 'No se pudo buscar.');
+      if (!silencioso) setError(e.response?.data?.message ?? 'No se pudo buscar.');
     } finally {
-      setCargando(false);
+      enVuelo.current = false;
+      if (!silencioso) setCargando(false);
     }
   }
+
+  // Actualización automática por detrás de la búsqueda ya hecha (sin volver a pulsar Buscar).
+  useEffect(() => {
+    const timer = setInterval(() => {
+      if (!document.hidden && aplicada.current !== null) buscar(aplicada.current, true);
+    }, 8000);
+    return () => clearInterval(timer);
+  }, []);
 
   const refrescar = () => buscar(consulta);
 
