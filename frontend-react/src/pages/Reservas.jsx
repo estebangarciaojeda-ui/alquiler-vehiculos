@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import api, { adminApi } from '../api.js';
 import FotoVehiculo from '../components/FotoVehiculo.jsx';
 import Nav from '../components/Nav.jsx';
@@ -37,24 +37,37 @@ export default function Reservas() {
   const [busqueda, setBusqueda] = useState('');
   const [verId, setVerId] = useState(null);
 
-  async function cargar(q = busqueda, p = pagina) {
-    setCargando(true);
+  // Búsqueda y página realmente aplicadas (no lo que el operador está tecleando).
+  const aplicada = useRef({ q: '', p: 1 });
+  const enVuelo = useRef(false);
+
+  async function cargar(q = aplicada.current.q, p = aplicada.current.p, silencioso = false) {
+    if (silencioso && enVuelo.current) return;
+    enVuelo.current = true;
+    if (!silencioso) setCargando(true);
     try {
       const { data } = await adminApi.get('/reservas/buscar', { params: { q: q.trim(), page: p, limit: 10 } });
+      aplicada.current = { q: q.trim(), p: data.page };
       setReservas(data.items);
       setTotal(data.total);
       setPagina(data.page);
       setPaginas(data.paginas);
       setError('');
     } catch {
-      setError('No se pudo cargar la información.');
+      if (!silencioso) setError('No se pudo cargar la información.');
     } finally {
-      setCargando(false);
+      enVuelo.current = false;
+      if (!silencioso) setCargando(false);
     }
   }
 
   useEffect(() => {
     cargar('', 1);
+    // Actualización automática por detrás: mantiene la búsqueda por cédula ya hecha y no parpadea.
+    const timer = setInterval(() => {
+      if (!document.hidden) cargar(undefined, undefined, true);
+    }, 8000);
+    return () => clearInterval(timer);
   }, []);
 
   const mensajeError = (e, defecto) => e.response?.data?.message ?? defecto;
@@ -360,13 +373,13 @@ export default function Reservas() {
       )}
 
       <div className="d-flex align-items-center gap-3 mt-3">
-        <button className="btn btn-sm btn-outline-secondary" disabled={pagina <= 1 || cargando} onClick={() => cargar(busqueda, pagina - 1)}>
+        <button className="btn btn-sm btn-outline-secondary" disabled={pagina <= 1 || cargando} onClick={() => cargar(aplicada.current.q, pagina - 1)}>
           Anterior
         </button>
         <small className="text-muted">
           {total} reservas · página {pagina} de {paginas}
         </small>
-        <button className="btn btn-sm btn-outline-secondary" disabled={pagina >= paginas || cargando} onClick={() => cargar(busqueda, pagina + 1)}>
+        <button className="btn btn-sm btn-outline-secondary" disabled={pagina >= paginas || cargando} onClick={() => cargar(aplicada.current.q, pagina + 1)}>
           Siguiente
         </button>
       </div>
